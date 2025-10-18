@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>대전 청년 문화데이 - 다양한 문화 & 투어 경험으로 정신건강증진</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 부드러운 스크롤 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 애니메이션 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero-emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            padding: 18px 45px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .cta-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+        }
+
+        /* 문제 섹션 */
+        .problem-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5em;
+            margin-bottom: 50px;
+            color: #333;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .card-emoji {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* 솔루션 섹션 */
+        .solution-section {
+            background: white;
+        }
+
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-top: 50px;
+        }
+
+        .solution-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .solution-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .solution-emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* 서비스 섹션 */
+        .services-section {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .service-emoji {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .detail-button {
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .detail-button:hover {
+            transform: scale(1.05);
+        }
+
+        /* 모달 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2em;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #333;
+        }
+
+        .modal-emoji {
+            font-size: 4em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .modal h3 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        .modal-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .modal-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .modal-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* 이용 방법 섹션 */
+        .how-section {
+            background: white;
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .step-number {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .step h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .arrow {
+            font-size: 2em;
+            color: #667eea;
+            display: none;
+        }
+
+        /* 특장점 섹션 */
+        .features-section {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-card:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .feature-card:hover .card-title {
+            color: white;
+        }
+
+        /* CTA 섹션 */
+        .final-cta {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .final-cta h2 {
+            font-size: 2.8em;
+            margin-bottom: 30px;
+        }
+
+        .final-cta p {
+            font-size: 1.3em;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        /* 푸터 */
+        footer {
+            background: #2d3748;
+            color: white;
+            padding: 50px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-emoji {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            margin: 30px 0;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #667eea;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            background: #764ba2;
+        }
+
+        /* 반응형 */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2em;
+            }
+
+            .hero p {
+                font-size: 1.1em;
+            }
+
+            .section-title {
+                font-size: 2em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .steps-container {
+                flex-direction: column;
+            }
+
+            .arrow {
+                display: block;
+                transform: rotate(90deg);
+            }
+
+            .modal-content {
+                margin: 20px;
+                padding: 30px;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .arrow {
+                display: inline;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 히어로 섹션 -->
+    <section class="hero">
+        <div class="hero-content fade-in">
+            <span class="hero-emoji">🎨🌟💚</span>
+            <h1>대전 청년 문화데이</h1>
+            <p>다양한 문화 & 투어 경험으로 정신건강증진<br>대전 청년들의 힐링 파트너</p>
+            <div class="cta-buttons">
+                <a href="#services" class="cta-button cta-primary">서비스 소개 보기 📋</a>
+                <a href="https://forms.gle/YOUR_FORM_LINK" target="_blank" class="cta-button cta-secondary">무료 상담 신청 ✨</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 문제 제시 섹션 -->
+    <section class="problem-section">
+        <h2 class="section-title">왜 대전 청년 문화데이가 필요한가요? 🤔</h2>
+        <div class="problem-grid">
+            <div class="problem-card fade-in">
+                <span class="card-emoji">😰</span>
+                <h3 class="card-title">높아지는 스트레스</h3>
+                <p>취업 압박, 경제적 어려움, 불확실한 미래로 20~30대 청년들의 스트레스 지수는 계속 상승하고 있습니다. 일상에서 벗어나 진정으로 쉴 수 있는 시간이 절실합니다.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <span class="card-emoji">🏢</span>
+                <h3 class="card-title">단조로운 일상</h3>
+                <p>집-직장-집으로 반복되는 일상 속에서 문화생활과 새로운 경험의 기회가 부족합니다. 대전에 살고 있지만 정작 대전의 매력을 제대로 느끼지 못하고 있습니다.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <span class="card-emoji">😔</span>
+                <h3 class="card-title">정신건강 악화</h3>
+                <p>우울감, 무기력, 번아웃 증상을 호소하는 청년들이 증가하고 있습니다. 하지만 정신건강 관리의 중요성을 알면서도 실천할 방법을 찾기 어렵습니다.</p>
+            </div>
+            <div class="problem-card fade-in">
+                <span class="card-emoji">🤷</span>
+                <h3 class="card-title">혼자만의 고민</h3>
+                <p>비슷한 고민을 가진 또래 청년들과의 소통 기회가 부족하고, 혼자서만 문제를 안고 있다는 고립감을 느끼게 됩니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 솔루션 섹션 -->
+    <section class="solution-section">
+        <h2 class="section-title">대전 청년 문화데이의 해결책 💡</h2>
+        <div class="solution-grid">
+            <div class="solution-card fade-in">
+                <span class="solution-emoji">🎭</span>
+                <h3>다채로운 문화 체험</h3>
+                <p>전시회, 공연, 페스티벌 등 다양한 문화 프로그램을 통해 일상에서 벗어나 새로운 감성을 충전할 수 있습니다. 예술과 문화가 주는 치유의 힘을 경험하세요.</p>
+            </div>
+            <div class="solution-card fade-in">
+                <span class="solution-emoji">🗺️</span>
+                <h3>대전 곳곳 탐방 투어</h3>
+                <p>대전의 숨겨진 명소와 핫플레이스를 함께 둘러보며 우리 지역의 새로운 매력을 발견합니다. 걷고, 보고, 느끼면서 자연스럽게 마음이 치유됩니다.</p>
+            </div>
+            <div class="solution-card fade-in">
+                <span class="solution-emoji">🤝</span>
+                <h3>청년 커뮤니티 형성</h3>
+                <p>같은 고민을 가진 또래 청년들과 함께하며 위로와 공감을 나눕니다. 혼자가 아니라는 것을 느끼고, 건강한 관계망을 만들어갑니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 서비스 소개 섹션 -->
+    <section id="services" class="services-section">
+        <h2 class="section-title">제공 서비스 🎁</h2>
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <span class="service-emoji">🎨</span>
+                <h3 class="card-title">문화예술 체험</h3>
+                <p>전시회, 미술관, 공연장 방문을 통해 예술의 힐링 효과를 경험합니다.</p>
+                <button class="detail-button" onclick="openModal('service1')">자세히 보기 →</button>
+            </div>
+            <div class="service-card fade-in">
+                <span class="service-emoji">🌳</span>
+                <h3 class="card-title">힐링 투어</h3>
+                <p>대전의 자연과 쉼터를 탐방하며 마음의 평화를 찾습니다.</p>
+                <button class="detail-button" onclick="openModal('service2')">자세히 보기 →</button>
+            </div>
+            <div class="service-card fade-in">
+                <span class="service-emoji">🍽️</span>
+                <h3 class="card-title">맛집 투어</h3>
+                <p>대전의 숨은 맛집을 함께 찾아가며 미식의 즐거움을 나눕니다.</p>
+                <button class="detail-button" onclick="openModal('service3')">자세히 보기 →</button>
+            </div>
+            <div class="service-card fade-in">
+                <span class="service-emoji">🎉</span>
+                <h3 class="card-title">청년 페스티벌</h3>
+                <p>음악, 공연, 마켓 등이 어우러진 특별한 문화 축제를 개최합니다.</p>
+                <button class="detail-button" onclick="openModal('service4')">자세히 보기 →</button>
+            </div>
+            <div class="service-card fade-in">
+                <span class="service-emoji">📸</span>
+                <h3 class="card-title">포토 워크</h3>
+                <p>카메라를 들고 대전의 아름다운 풍경을 담으며 힐링합니다.</p>
+                <button class="detail-button" onclick="openModal('service5')">자세히 보기 →</button>
+            </div>
+            <div class="service-card fade-in">
+                <span class="service-emoji">🎓</span>
+                <h3 class="card-title">문화 클래스</h3>
+                <p>그림, 공예, 음악 등 다양한 문화 클래스로 새로운 취미를 발견합니다.</p>
+                <button class="detail-button" onclick="openModal('service6')">자세히 보기 →</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 모달들 -->
+    <div id="modal-service1" class="modal" onclick="closeModalOutside(event, 'service1')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('service1')">&times;</span>
+            <span class="modal-emoji">🎨</span>
+            <h3>문화예술 체험</h3>
+            <p>예술의 치유력을 통해 마음의 여유를 찾고, 새로운 영감을 받을 수 있는 프로그램입니다.</p>
+            <h4 style="margin-top: 25px; color: #667eea;">포함 내용</h4>
+            <ul class="modal-list">
+                <li>대전시립미술관, 이응노미술관 전시 관람</li>
+                <li>공연장 문화 공연 관람 (연극, 뮤지컬, 콘서트)</li>
+                <li>예술가와의 만남 및 작품 해설</li>
+                <li>전시 관람 후 소감 나눔 시간</li>
+                <li>티켓 및 이동 지원</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>⏱️ 소요 시간:</strong> 3-4시간</p>
+            <p><strong>💰 참가비:</strong> 무료 (일부 유료 전시 제외)</p>
+        </div>
+    </div>
+
+    <div id="modal-service2" class="modal" onclick="closeModalOutside(event, 'service2')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('service2')">&times;</span>
+            <span class="modal-emoji">🌳</span>
+            <h3>힐링 투어</h3>
+            <p>자연 속에서 걷고 쉬며 마음의 평화를 되찾는 치유의 시간입니다.</p>
+            <h4 style="margin-top: 25px; color: #667eea;">포함 내용</h4>
+            <ul class="modal-list">
+                <li>대청호 오백리길, 계족산 둘레길 트레킹</li>
+                <li>뿌리공원, 한밭수목원 산책</li>
+                <li>명상 및 마인드풀니스 시간</li>
+                <li>자연 속 피크닉 (간식 제공)</li>
+                <li>힐링 포토타임</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>⏱️ 소요 시간:</strong> 4-5시간</p>
+            <p><strong>💰 참가비:</strong> 5,000원 (간식 포함)</p>
+        </div>
+    </div>
+
+    <div id="modal-service3" class="modal" onclick="closeModalOutside(event, 'service3')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('service3')">&times;</span>
+            <span class="modal-emoji">🍽️</span>
+            <h3>맛집 투어</h3>
+            <p>대전의 숨은 맛집을 함께 찾아가며 미식의 즐거움과 소통을 경험합니다.</p>
+            <h4 style="margin-top: 25px; color: #667eea;">포함 내용</h4>
+            <ul class="modal-list">
+                <li>성심당, 은행동 카페거리 탐방</li>
+                <li>중앙시장, 소제동 맛집 투어</li>
+                <li>로컬 푸드마켓 방문</li>
+                <li>음식 문화 이야기 나눔</li>
+                <li>맛집 지도 제공</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>⏱️ 소요 시간:</strong> 3-4시간</p>
+            <p><strong>💰 참가비:</strong> 식사비 개별 부담</p>
+        </div>
+    </div>
+
+    <div id="modal-service4" class="modal" onclick="closeModalOutside(event, 'service4')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('service4')">&times;</span>
+            <span class="modal-emoji">🎉</span>
+            <h3>청년 페스티벌</h3>
+            <p>대전 청년들이 함께 만들어가는 특별한 문화 축제의 장입니다.</p>
+            <h4 style="margin-top: 25px; color: #667eea;">포함 내용</h4>
+            <ul class="modal-list">
+                <li>라이브 공연 및 DJ 파티</li>
+                <li>청년 창작자 마켓</li>
+                <li>푸드트럭 존</li>
+                <li>문화 체험 부스</li>
+                <li>네트워킹 시간</li>
+            </ul>
+            <p style="margin-top: 20px;"><strong>⏱️ 소요 시간:</strong> 6-8시간 (오후~저녁)</p>
+            <p><strong>💰 참가비:</strong> 무료 입장 (부스별 개별 결제)</p>
+        </div>
+    </div>
+
+    <div id="modal-service5" class="modal" onclick="closeModalOutside(event, 'service5')">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('service5')">&times;</span>
+            <span class="modal-emoji">📸</span>
+            <h3>포토 워크</h3>
+            <p>카메라를 들고 대전의 아름다운 순간들을 포착하며 힐링하는 시간입니다.</p>
+            <h4 style="margin-top: 25px; color: #667eea;">포함 내용</h4>
+            <ul class="modal-list">
+                <li>대전의 핫플레이스 사진 촬영</li>
+                <li>전문 사진작가의 촬영 팁</li>
+                <li>인생샷 촬영 도움</li>
+                <li>사진 공유 및 전시회</li>
+                <li>카메라 대여 가능 (
